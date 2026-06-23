@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relatório Diagnóstico - Leitura e Produção Textual - 7º ano</title>
+  <style>
+    :root {
+      --bg:#f4f7fb; --card:#ffffff; --text:#172033; --muted:#64748b; --primary:#1d4ed8; --primary-dark:#153e75;
+      --success:#15803d; --success-soft:#dcfce7; --warning:#b45309; --warning-soft:#fef3c7; --danger:#b91c1c; --danger-soft:#fee2e2;
+      --neutral:#475569; --neutral-soft:#f1f5f9; --border:#e2e8f0; --shadow:0 10px 30px rgba(15,23,42,.08); --radius:22px;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:radial-gradient(circle at top left, rgba(29,78,216,.14), transparent 30%), var(--bg); color:var(--text); line-height:1.5; }
+    .wrap { width:min(1180px, calc(100% - 28px)); margin:0 auto; padding:28px 0 48px; }
+    .hero { background:linear-gradient(135deg,var(--primary-dark),var(--primary)); color:white; padding:28px; border-radius:var(--radius); box-shadow:var(--shadow); display:grid; gap:18px; grid-template-columns:1.5fr .9fr; align-items:end; }
+    .eyebrow { margin:0 0 6px; text-transform:uppercase; letter-spacing:.12em; font-size:.78rem; opacity:.82; font-weight:700; }
+    h1 { margin:0; font-size:clamp(1.7rem,4vw,3.2rem); line-height:1.04; } h2 { margin:0 0 16px; font-size:clamp(1.2rem,2vw,1.55rem); } h3 { margin:0 0 6px; font-size:.92rem; color:#0f172a; }
+    .hero-meta { display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; } .hero-meta span { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.22); padding:8px 12px; border-radius:999px; font-size:.9rem; }
+    .grid { display:grid; gap:16px; margin-top:18px; } .kpis { grid-template-columns:repeat(4,minmax(0,1fr)); } .two { grid-template-columns:1.35fr .85fr; align-items:start; }
+    .panel,.kpi,.mini-card,.skill-card,.student-row,.critical-card,.recommendation,.pedagogy-card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); }
+    .kpi { padding:20px; min-height:128px; display:flex; flex-direction:column; justify-content:space-between; } .kpi span { color:var(--muted); font-weight:700; font-size:.88rem; } .kpi strong { font-size:clamp(1.55rem,4vw,2.35rem); line-height:1; }
+    .kpi.success { background:linear-gradient(135deg,var(--success-soft),white); } .kpi.warning { background:linear-gradient(135deg,var(--warning-soft),white); } .kpi.danger { background:linear-gradient(135deg,var(--danger-soft),white); }
+    .panel { padding:20px; } .lead { font-size:1.02rem; color:#334155; margin:0; } .range-grid,.level-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    .range,.mini-card { padding:16px; border-radius:18px; text-align:center; border:1px solid var(--border); box-shadow:none; } .range strong,.mini-card strong { font-size:2rem; display:block; } .mini-card strong { font-size:1.7rem; }
+    .range.success,.mini-card.success { background:var(--success-soft); color:var(--success); } .range.warning,.mini-card.warning { background:var(--warning-soft); color:var(--warning); } .range.danger,.mini-card.danger { background:var(--danger-soft); color:var(--danger); }
+    .skill-card,.critical-card,.recommendation,.student-row,.pedagogy-card { padding:14px; box-shadow:none; margin-bottom:10px; border-radius:18px; } .skill-top { display:flex; align-items:center; justify-content:space-between; gap:14px; }
+    .skill-card p,.critical-card p,.recommendation p,.pedagogy-card p { margin:6px 0 0; color:#334155; } .ped-title { font-weight:700; color:#334155; }
+    .badge { display:inline-flex; align-items:center; justify-content:center; padding:6px 10px; border-radius:999px; font-weight:800; white-space:nowrap; font-size:.86rem; }
+    .badge.success,.question-chip.success { background:var(--success-soft); color:var(--success); } .badge.warning,.question-chip.warning { background:var(--warning-soft); color:var(--warning); } .badge.danger,.question-chip.danger { background:var(--danger-soft); color:var(--danger); } .badge.neutral,.question-chip.neutral { background:var(--neutral-soft); color:var(--neutral); }
+    .bar { height:12px; background:#e5e7eb; border-radius:999px; overflow:hidden; margin:14px 0 8px; } .bar span { display:block; height:100%; background:linear-gradient(90deg,var(--primary),#60a5fa); border-radius:999px; }
+    .skill-card.success .bar span { background:linear-gradient(90deg,var(--success),#4ade80); } .skill-card.warning .bar span { background:linear-gradient(90deg,var(--warning),#fbbf24); } .skill-card.danger .bar span { background:linear-gradient(90deg,var(--danger),#f87171); }
+    .student-row { display:flex; justify-content:space-between; gap:12px; align-items:center; } small { color:var(--muted); }
+    .ped-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:14px; } .ped-grid>div { background:#f8fafc; border:1px solid var(--border); border-radius:14px; padding:12px; }
+    .question-list { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; } .question-chip { display:inline-flex; padding:6px 9px; border-radius:999px; font-size:.82rem; font-weight:700; } .activity,.material { background:#f8fafc; border-left:4px solid var(--primary); padding:10px; border-radius:10px; }
+    footer { margin-top:26px; text-align:center; color:var(--muted); font-size:.9rem; }
+    @media (max-width:860px) { .hero,.kpis,.two,.ped-grid { grid-template-columns:1fr; } .hero-meta { justify-content:flex-start; } .level-grid,.range-grid { grid-template-columns:1fr; } .kpi { min-height:105px; } .skill-top { align-items:flex-start; } }
+    @media print { body { background:white; -webkit-print-color-adjust:exact; print-color-adjust:exact; } .wrap { width:100%; padding:0; } .panel,.kpi,.mini-card,.student-row,.critical-card,.hero,.skill-card,.recommendation,.pedagogy-card { box-shadow:none; break-inside:avoid; } @page { size:A4; margin:12mm; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero"><div><p class="eyebrow">Relatório Diagnóstico</p><h1>Leitura e Produção Textual - 7º ano</h1><p>2º Bimestre - Aplicação: Mon 22 Jun 2026,01:31 PM</p></div><div class="hero-meta"><span>Escola: Escola Estadual Padre José Daniel</span><span>Professor(a): Iara Cristina</span><span>Gerado em: 23/06/2026 às 16:04</span></div></section>
+    <section class="grid kpis"><article class="kpi success"><span>Acurácia geral</span><strong>88%</strong></article><article class="kpi"><span>Participantes</span><strong>9</strong></article><article class="kpi"><span>Total de questões</span><strong>15</strong></article><article class="kpi danger"><span>Habilidade crítica</span><strong style="font-size:1.16rem">MS.EF67LP28.s.28</strong></article></section>
+    <section class="grid two"><article class="panel"><h2>Síntese pedagógica</h2><p class="lead">A turma apresentou acurácia geral de 88.0%. O principal ponto de atenção foi MS.EF67LP28.s.28, com 81.7% de acerto. O melhor desempenho apareceu em MS.EF69LP07.s.07, com 92.7% de acerto. A análise foi enriquecida com o Dicionário de Habilidades, apresentando o que se espera do estudante, dificuldades comuns e encaminhamentos pedagógicos.</p></article><article class="panel"><h2>Alunos por faixa</h2><div class="range-grid"><div class="range success"><strong>7</strong><span>Consolidado</span></div><div class="range warning"><strong>2</strong><span>Em desenvolvimento</span></div><div class="range danger"><strong>0</strong><span>Recomposição</span></div></div></article></section>
+    <section class="grid two"><article class="panel"><h2>Desempenho por habilidade</h2>
+        <article class="skill-card success">
+          <div class="skill-top">
+            <div><strong>MS.EF67LP28.s.28</strong><p>Estratégias de leitura Apreciação e réplica</p></div>
+            <span class="badge success">81.7%</span>
+          </div>
+          <div class="bar"><span style="width:81.7%"></span></div>
+          <small>Consolidada - 3 questões - 5 erros</small>
+        </article>
+        
+        <article class="skill-card success">
+          <div class="skill-top">
+            <div><strong>MS.EF67LP37.s.37</strong><p>Sequências textuais</p></div>
+            <span class="badge success">81.7%</span>
+          </div>
+          <div class="bar"><span style="width:81.7%"></span></div>
+          <small>Consolidada - 3 questões - 5 erros</small>
+        </article>
+        
+        <article class="skill-card success">
+          <div class="skill-top">
+            <div><strong>MS.EF69LP07.s.07</strong><p>- Produzir textos em diferentes gêneros, considerando sua adequação ao contexto...</p></div>
+            <span class="badge success">92.7%</span>
+          </div>
+          <div class="bar"><span style="width:92.7%"></span></div>
+          <small>Consolidada - 3 questões - 2 erros</small>
+        </article>
+        
+        <article class="skill-card success">
+          <div class="skill-top">
+            <div><strong>MS.EF69LP12.s.12</strong><p>Planejamento e produção de textos jornalísticos orais</p></div>
+            <span class="badge success">92.7%</span>
+          </div>
+          <div class="bar"><span style="width:92.7%"></span></div>
+          <small>Consolidada - 3 questões - 2 erros</small>
+        </article>
+        
+        <article class="skill-card success">
+          <div class="skill-top">
+            <div><strong>MS.EF69LP47.s.47</strong><p>Reconstrução da textualidade e compreensão dos efeitos de sentidos provocados...</p></div>
+            <span class="badge success">92.7%</span>
+          </div>
+          <div class="bar"><span style="width:92.7%"></span></div>
+          <small>Consolidada - 3 questões - 2 erros</small>
+        </article>
+        </article><aside class="grid"><article class="panel"><h2>Desempenho por nível</h2><div class="level-grid">
+        <article class="mini-card success">
+          <span>Fácil</span>
+          <strong>80.2%</strong>
+          <small>Consolidada</small>
+        </article>
+        
+        <article class="mini-card success">
+          <span>Médio</span>
+          <strong>89.0%</strong>
+          <small>Consolidada</small>
+        </article>
+        
+        <article class="mini-card success">
+          <span>Difícil</span>
+          <strong>95.6%</strong>
+          <small>Consolidada</small>
+        </article>
+        </div></article><article class="panel"><h2>Questões mais críticas</h2>
+        <article class="critical-card warning">
+          <div class="skill-top"><strong>Q04</strong><span class="badge warning">56%</span></div>
+          <p>MS.EF67LP37.s.37 - Fácil</p>
+          <small>Progressão temporal e ordenação de eventos</small>
+        </article>
+        
+        <article class="critical-card warning">
+          <div class="skill-top"><strong>Q02</strong><span class="badge warning">67%</span></div>
+          <p>MS.EF67LP28.s.28 - Médio</p>
+          <small>Leitura literária: ambientação em conto de terror</small>
+        </article>
+        
+        <article class="critical-card success">
+          <div class="skill-top"><strong>Q10</strong><span class="badge success">78%</span></div>
+          <p>MS.EF69LP12.s.12 - Fácil</p>
+          <small>Clareza e organização da apresentação oral</small>
+        </article>
+        
+        <article class="critical-card success">
+          <div class="skill-top"><strong>Q01</strong><span class="badge success">89%</span></div>
+          <p>MS.EF67LP28.s.28 - Fácil</p>
+          <small>Leitura literária: reconhecimento do suspense</small>
+        </article>
+        
+        <article class="critical-card success">
+          <div class="skill-top"><strong>Q03</strong><span class="badge success">89%</span></div>
+          <p>MS.EF67LP28.s.28 - Difícil</p>
+          <small>Leitura inferencial em lendas e construção do suspense</small>
+        </article>
+        
+        <article class="critical-card success">
+          <div class="skill-top"><strong>Q05</strong><span class="badge success">89%</span></div>
+          <p>MS.EF67LP37.s.37 - Médio</p>
+          <small>Relação de causalidade por meio de conectivos</small>
+        </article>
+        </article></aside></section>
+    <section class="grid"><article class="panel"><h2>Leitura pedagógica por habilidade</h2>
+        <article class="pedagogy-card success">
+          <div class="skill-top">
+            <div><strong>MS.EF67LP28.s.28</strong><p class="ped-title">Estratégias de leitura Apreciação e réplica</p></div>
+            <span class="badge success">81.7%</span>
+          </div>
+          <div class="ped-grid">
+            <div><h3>O que se espera</h3><p>Desenvolver autonomia na escolha e na leitura de textos variados, como biografias e autobiografias.</p></div>
+            <div><h3>O que o resultado indica</h3><p>O desempenho indica que a maioria da turma demonstrou domínio da habilidade. Recomenda-se manter a habilidade em atividades de aprofundamento e aplicação em novos contextos.</p></div>
+            <div><h3>Dificuldades comuns</h3><p>Confundir sílaba tônica; aplicar regras de acentuação de forma mecânica; deixar de revisar a escrita em contexto.</p></div>
+            <div><h3>Encaminhamento</h3><p>Retomar regras de acentuação com palavras retiradas das produções dos estudantes e revisão coletiva contextualizada.</p></div>
+          </div>
+          <div class="question-list"><span class='question-chip success'>Q01 • Fácil • 89%</span><span class='question-chip warning'>Q02 • Médio • 67%</span><span class='question-chip success'>Q03 • Difícil • 89%</span></div>
+          <p class="activity"><strong>Sugestão de atividade:</strong> Roda de leitura com perguntas em camadas: fato, inferência, opinião e evidência no texto.</p>
+          <p class="material"><strong>Material:</strong> [3ºbimestre] Anos Finais -
+EmentaCurricular_EFTI_202
+5</p>
+          <small>Fonte: LP 7º Ano.pdf • p. 11-12</small>
+        </article>
+        
+        <article class="pedagogy-card success">
+          <div class="skill-top">
+            <div><strong>MS.EF67LP37.s.37</strong><p class="ped-title">Sequências textuais</p></div>
+            <span class="badge success">81.7%</span>
+          </div>
+          <div class="ped-grid">
+            <div><h3>O que se espera</h3><p>Identificar e interpretar as relações de causa e consequência,</p></div>
+            <div><h3>O que o resultado indica</h3><p>O desempenho indica que a maioria da turma demonstrou domínio da habilidade. Recomenda-se manter a habilidade em atividades de aprofundamento e aplicação em novos contextos.</p></div>
+            <div><h3>Dificuldades comuns</h3><p>Dificuldade em transferir o conceito para situações-problema e justificar o raciocínio.</p></div>
+            <div><h3>Encaminhamento</h3><p>Planejar intervenção curta com exemplos guiados, prática contextualizada e nova checagem diagnóstica.</p></div>
+          </div>
+          <div class="question-list"><span class='question-chip warning'>Q04 • Fácil • 56%</span><span class='question-chip success'>Q05 • Médio • 89%</span><span class='question-chip success'>Q06 • Difícil • 100%</span></div>
+          <p class="activity"><strong>Sugestão de atividade:</strong> Atividade prática contextualizada com registro individual e socialização das estratégias.</p>
+          <p class="material"><strong>Material:</strong> 9º_Ano_LP_Saúde_2_Consci
+entização</p>
+          <small>Fonte: LP 7º Ano.pdf • p. 23</small>
+        </article>
+        
+        <article class="pedagogy-card success">
+          <div class="skill-top">
+            <div><strong>MS.EF69LP07.s.07</strong><p class="ped-title">- Produzir textos em diferentes gêneros, considerando sua adequação ao contexto...</p></div>
+            <span class="badge success">92.7%</span>
+          </div>
+          <div class="ped-grid">
+            <div><h3>O que se espera</h3><p>Produzir textos, com ênfase no conto. Adequar a produção a partir do contexto de</p></div>
+            <div><h3>O que o resultado indica</h3><p>O desempenho indica que a maioria da turma demonstrou domínio da habilidade. Recomenda-se manter a habilidade em atividades de aprofundamento e aplicação em novos contextos.</p></div>
+            <div><h3>Dificuldades comuns</h3><p>Confundir funções sintáticas; identificar termos isolados sem considerar o sentido da oração; dificuldade em revisar concordância e pontuação.</p></div>
+            <div><h3>Encaminhamento</h3><p>Usar frases de textos reais, marcação por cores e reescrita guiada para identificar relações sintáticas.</p></div>
+          </div>
+          <div class="question-list"><span class='question-chip success'>Q07 • Fácil • 89%</span><span class='question-chip success'>Q08 • Médio • 100%</span><span class='question-chip success'>Q09 • Difícil • 89%</span></div>
+          <p class="activity"><strong>Sugestão de atividade:</strong> Comparação de meme/tirinha/notícia: o que a imagem diz que o texto não diz?</p>
+          <p class="material"><strong>Material:</strong> 9º_Ano_LP_Respeito_4_R
+eceita
+[3ºbimestre] Anos Finais -
+EmentaCurricular_EFTI_2
+025</p>
+          <small>Fonte: LP 6º Ano.pdf • p. 24-25</small>
+        </article>
+        
+        <article class="pedagogy-card success">
+          <div class="skill-top">
+            <div><strong>MS.EF69LP12.s.12</strong><p class="ped-title">Planejamento e produção de textos jornalísticos orais</p></div>
+            <span class="badge success">92.7%</span>
+          </div>
+          <div class="ped-grid">
+            <div><h3>O que se espera</h3><p>Considerar a forma composicional e o estilo dos</p></div>
+            <div><h3>O que o resultado indica</h3><p>O desempenho indica que a maioria da turma demonstrou domínio da habilidade. Recomenda-se manter a habilidade em atividades de aprofundamento e aplicação em novos contextos.</p></div>
+            <div><h3>Dificuldades comuns</h3><p>Confundir funções sintáticas; identificar termos isolados sem considerar o sentido da oração; dificuldade em revisar concordância e pontuação.</p></div>
+            <div><h3>Encaminhamento</h3><p>Usar frases de textos reais, marcação por cores e reescrita guiada para identificar relações sintáticas.</p></div>
+          </div>
+          <div class="question-list"><span class='question-chip success'>Q10 • Fácil • 78%</span><span class='question-chip success'>Q11 • Médio • 100%</span><span class='question-chip success'>Q12 • Difícil • 100%</span></div>
+          <p class="activity"><strong>Sugestão de atividade:</strong> Produção com checklist: planejar, escrever, revisar com colega e reescrever.</p>
+          <p class="material"><strong>Material:</strong> Plano de aula</p>
+          <small>Fonte: LP 7º Ano.pdf • p. 22-23</small>
+        </article>
+        
+        <article class="pedagogy-card success">
+          <div class="skill-top">
+            <div><strong>MS.EF69LP47.s.47</strong><p class="ped-title">Reconstrução da textualidade e compreensão dos efeitos de sentidos provocados...</p></div>
+            <span class="badge success">92.7%</span>
+          </div>
+          <div class="ped-grid">
+            <div><h3>O que se espera</h3><p>Identificar os elementos e a estrutura da narrativa. Analisar a escolha lexical utilizada para caracterizar</p></div>
+            <div><h3>O que o resultado indica</h3><p>O desempenho indica que a maioria da turma demonstrou domínio da habilidade. Recomenda-se manter a habilidade em atividades de aprofundamento e aplicação em novos contextos.</p></div>
+            <div><h3>Dificuldades comuns</h3><p>Localizar apenas informações explícitas; dificuldade em inferir tema, intenção, opinião ou efeito de sentido.</p></div>
+            <div><h3>Encaminhamento</h3><p>Realizar leitura guiada com perguntas progressivas: localizar, inferir, justificar e comparar interpretações.</p></div>
+          </div>
+          <div class="question-list"><span class='question-chip success'>Q13 • Fácil • 89%</span><span class='question-chip success'>Q14 • Médio • 89%</span><span class='question-chip success'>Q15 • Difícil • 100%</span></div>
+          <p class="activity"><strong>Sugestão de atividade:</strong> Roda de leitura com perguntas em camadas: fato, inferência, opinião e evidência no texto.</p>
+          <p class="material"><strong>Material:</strong> Caderno MS +
+Aprendizagem - aula 3 e 4
+- vol. 1 - 4° ano;
+Caderno MS +
+Aprendizagem - aula 7 e 8 -
+vol. 1 - 4° ano;
+7º
+Ano_LP_Caridade_1_Meio_
+Ambiente;
+7º_Ano_LP_Caridade_2_Soli
+dariedade;
+9º_Ano_LP_Respeito_2_Para
+Todos
+[1º bimestre] Ementas dos
+componentes curriculares
+ENSINO FUNDAMENTAL
+2025</p>
+          <small>Fonte: LP 6º Ano.pdf • p. 17-18</small>
+        </article>
+        </article></section>
+    <section class="grid two"><article class="panel"><h2>Desempenho por aluno</h2>
+        <article class="student-row">
+          <div><strong>Lari</strong><small>Consolidada - Acertos: 15 - Erros: 0</small></div>
+          <span class="badge success">100%</span>
+        </article>
+        
+        <article class="student-row">
+          <div><strong>Sophia</strong><small>Consolidada - Acertos: 15 - Erros: 0</small></div>
+          <span class="badge success">100%</span>
+        </article>
+        
+        <article class="student-row">
+          <div><strong>MATEUS TARDIN FARIA DA SILVA</strong><small>Consolidada - Acertos: 15 - Erros: 0</small></div>
+          <span class="badge success">100%</span>
+        </article>
+        
+        <article class="student-row">
+          <div><strong>Enzzo fernando menezes dos Santos</strong><small>Consolidada - Acertos: 15 - Erros: 0</small></div>
+          <span class="badge success">100%</span>
+        </article>
+        
+        <article class="student-row">
+          <div><strong>guilherme dirruba orisso</strong><small>Consolidada - Acertos: 14 - Erros: 1</small></div>
+          <span class="badge success">93%</span>
+        </article>
+        
+        <article class="student-row">
+          <div><strong>Micaele S</strong><small>Consolidada - Acertos: 14 - Erros: 1</small></div>
+          <span class="badge success">93%</span>
+        </article>
+        
+        <article class="student-row">
+          <div><strong>kaua bilar</strong><small>Consolidada - Acertos: 12 - Erros: 3</small></div>
+          <span class="badge success">80%</span>
+        </article>
+        
+        <article class="student-row">
+          <div><strong>Herbertxz</strong><small>Em desenvolvimento - Acertos: 10 - Erros: 5</small></div>
+          <span class="badge warning">67%</span>
+        </article>
+        
+        <article class="student-row">
+          <div><strong>ESTER</strong><small>Em desenvolvimento - Acertos: 9 - Erros: 6</small></div>
+          <span class="badge warning">60%</span>
+        </article>
+        </article><article class="panel"><h2>Encaminhamentos prioritários</h2>
+            <article class="recommendation">
+              <strong>MS.EF67LP28.s.28 — Estratégias de leitura Apreciação e réplica</strong>
+              <p>Retomar regras de acentuação com palavras retiradas das produções dos estudantes e revisão coletiva contextualizada.</p>
+            </article>
+            
+            <article class="recommendation">
+              <strong>MS.EF67LP37.s.37 — Sequências textuais</strong>
+              <p>Planejar intervenção curta com exemplos guiados, prática contextualizada e nova checagem diagnóstica.</p>
+            </article>
+            
+            <article class="recommendation">
+              <strong>MS.EF69LP07.s.07 — - Produzir textos em diferentes gêneros, considerando sua adequação ao contexto...</strong>
+              <p>Usar frases de textos reais, marcação por cores e reescrita guiada para identificar relações sintáticas.</p>
+            </article>
+            
+            <article class="recommendation">
+              <strong>MS.EF69LP12.s.12 — Planejamento e produção de textos jornalísticos orais</strong>
+              <p>Usar frases de textos reais, marcação por cores e reescrita guiada para identificar relações sintáticas.</p>
+            </article>
+            </article></section>
+    <footer>Relatório gerado automaticamente a partir da exportação do Quizizz/Wayground, Mapa Diagnóstico e Dicionário de Habilidades.</footer>
+  </main>
+</body>
+</html>

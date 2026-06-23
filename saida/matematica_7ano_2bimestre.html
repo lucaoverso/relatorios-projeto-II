@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relatório Diagnóstico - Matemática - 7º ano</title>
+  <style>
+    :root {
+      --bg:#f4f7fb; --card:#ffffff; --text:#172033; --muted:#64748b; --primary:#1d4ed8; --primary-dark:#153e75;
+      --success:#15803d; --success-soft:#dcfce7; --warning:#b45309; --warning-soft:#fef3c7; --danger:#b91c1c; --danger-soft:#fee2e2;
+      --neutral:#475569; --neutral-soft:#f1f5f9; --border:#e2e8f0; --shadow:0 10px 30px rgba(15,23,42,.08); --radius:22px;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:radial-gradient(circle at top left, rgba(29,78,216,.14), transparent 30%), var(--bg); color:var(--text); line-height:1.5; }
+    .wrap { width:min(1180px, calc(100% - 28px)); margin:0 auto; padding:28px 0 48px; }
+    .hero { background:linear-gradient(135deg,var(--primary-dark),var(--primary)); color:white; padding:28px; border-radius:var(--radius); box-shadow:var(--shadow); display:grid; gap:18px; grid-template-columns:1.5fr .9fr; align-items:end; }
+    .eyebrow { margin:0 0 6px; text-transform:uppercase; letter-spacing:.12em; font-size:.78rem; opacity:.82; font-weight:700; }
+    h1 { margin:0; font-size:clamp(1.7rem,4vw,3.2rem); line-height:1.04; } h2 { margin:0 0 16px; font-size:clamp(1.2rem,2vw,1.55rem); } h3 { margin:0 0 6px; font-size:.92rem; color:#0f172a; }
+    .hero-meta { display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; } .hero-meta span { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.22); padding:8px 12px; border-radius:999px; font-size:.9rem; }
+    .grid { display:grid; gap:16px; margin-top:18px; } .kpis { grid-template-columns:repeat(4,minmax(0,1fr)); } .two { grid-template-columns:1.35fr .85fr; align-items:start; }
+    .panel,.kpi,.mini-card,.skill-card,.student-row,.critical-card,.recommendation,.pedagogy-card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); }
+    .kpi { padding:20px; min-height:128px; display:flex; flex-direction:column; justify-content:space-between; } .kpi span { color:var(--muted); font-weight:700; font-size:.88rem; } .kpi strong { font-size:clamp(1.55rem,4vw,2.35rem); line-height:1; }
+    .kpi.success { background:linear-gradient(135deg,var(--success-soft),white); } .kpi.warning { background:linear-gradient(135deg,var(--warning-soft),white); } .kpi.danger { background:linear-gradient(135deg,var(--danger-soft),white); }
+    .panel { padding:20px; } .lead { font-size:1.02rem; color:#334155; margin:0; } .range-grid,.level-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    .range,.mini-card { padding:16px; border-radius:18px; text-align:center; border:1px solid var(--border); box-shadow:none; } .range strong,.mini-card strong { font-size:2rem; display:block; } .mini-card strong { font-size:1.7rem; }
+    .range.success,.mini-card.success { background:var(--success-soft); color:var(--success); } .range.warning,.mini-card.warning { background:var(--warning-soft); color:var(--warning); } .range.danger,.mini-card.danger { background:var(--danger-soft); color:var(--danger); }
+    .skill-card,.critical-card,.recommendation,.student-row,.pedagogy-card { padding:14px; box-shadow:none; margin-bottom:10px; border-radius:18px; } .skill-top { display:flex; align-items:center; justify-content:space-between; gap:14px; }
+    .skill-card p,.critical-card p,.recommendation p,.pedagogy-card p { margin:6px 0 0; color:#334155; } .ped-title { font-weight:700; color:#334155; }
+    .badge { display:inline-flex; align-items:center; justify-content:center; padding:6px 10px; border-radius:999px; font-weight:800; white-space:nowrap; font-size:.86rem; }
+    .badge.success,.question-chip.success { background:var(--success-soft); color:var(--success); } .badge.warning,.question-chip.warning { background:var(--warning-soft); color:var(--warning); } .badge.danger,.question-chip.danger { background:var(--danger-soft); color:var(--danger); } .badge.neutral,.question-chip.neutral { background:var(--neutral-soft); color:var(--neutral); }
+    .bar { height:12px; background:#e5e7eb; border-radius:999px; overflow:hidden; margin:14px 0 8px; } .bar span { display:block; height:100%; background:linear-gradient(90deg,var(--primary),#60a5fa); border-radius:999px; }
+    .skill-card.success .bar span { background:linear-gradient(90deg,var(--success),#4ade80); } .skill-card.warning .bar span { background:linear-gradient(90deg,var(--warning),#fbbf24); } .skill-card.danger .bar span { background:linear-gradient(90deg,var(--danger),#f87171); }
+    .student-row { display:flex; justify-content:space-between; gap:12px; align-items:center; } small { color:var(--muted); }
+    .ped-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:14px; } .ped-grid>div { background:#f8fafc; border:1px solid var(--border); border-radius:14px; padding:12px; }
+    .question-list { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; } .question-chip { display:inline-flex; padding:6px 9px; border-radius:999px; font-size:.82rem; font-weight:700; } .activity,.material { background:#f8fafc; border-left:4px solid var(--primary); padding:10px; border-radius:10px; }
+    footer { margin-top:26px; text-align:center; color:var(--muted); font-size:.9rem; }
+    @media (max-width:860px) { .hero,.kpis,.two,.ped-grid { grid-template-columns:1fr; } .hero-meta { justify-content:flex-start; } .level-grid,.range-grid { grid-template-columns:1fr; } .kpi { min-height:105px; } .skill-top { align-items:flex-start; } }
+    @media print { body { background:white; -webkit-print-color-adjust:exact; print-color-adjust:exact; } .wrap { width:100%; padding:0; } .panel,.kpi,.mini-card,.student-row,.critical-card,.hero,.skill-card,.recommendation,.pedagogy-card { box-shadow:none; break-inside:avoid; } @page { size:A4; margin:12mm; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero"><div><p class="eyebrow">Relatório Diagnóstico</p><h1>Matemática - 7º ano</h1><p>2º Bimestre - Aplicação: Thu 18 Jun 2026,07:59 AM</p></div><div class="hero-meta"><span>Escola: Escola Estadual Padre José Daniel</span><span>Professor(a): Paulo Mallan</span><span>Gerado em: 18/06/2026 às 13:30</span></div></section>
+    <section class="grid kpis"><article class="kpi warning"><span>Acurácia geral</span><strong>67%</strong></article><article class="kpi"><span>Participantes</span><strong>8</strong></article><article class="kpi"><span>Total de questões</span><strong>22</strong></article><article class="kpi danger"><span>Habilidade crítica</span><strong style="font-size:1.16rem">MS.EF07MA11.s.11</strong></article></section>
+    <section class="grid two"><article class="panel"><h2>Síntese pedagógica</h2><p class="lead">A turma apresentou acurácia geral de 67.0%. O principal ponto de atenção foi MS.EF07MA11.s.11, com 46.0% de acerto. O melhor desempenho apareceu em MS.EF07MA12.s.12, com 83.3% de acerto. A análise foi enriquecida com o Dicionário de Habilidades, apresentando o que se espera do estudante, dificuldades comuns e encaminhamentos pedagógicos.</p></article><article class="panel"><h2>Alunos por faixa</h2><div class="range-grid"><div class="range success"><strong>4</strong><span>Consolidado</span></div><div class="range warning"><strong>2</strong><span>Em desenvolvimento</span></div><div class="range danger"><strong>2</strong><span>Recomposição</span></div></div></article></section>
+    <section class="grid two"><article class="panel"><h2>Desempenho por habilidade</h2>
+        <article class="skill-card danger">
+          <div class="skill-top">
+            <div><strong>MS.EF07MA11.s.11</strong><p>Números racionais na representação fracionária e na decimal: usos, ordenação e...</p></div>
+            <span class="badge danger">46.0%</span>
+          </div>
+          <div class="bar"><span style="width:46.0%"></span></div>
+          <small>Prioridade de recomposição - 3 questões - 13 erros</small>
+        </article>
+        
+        <article class="skill-card warning">
+          <div class="skill-top">
+            <div><strong>MS.EF07MA10.s.10</strong><p>Comparar e ordenar números racionais em diferentes contextos e associá-los a...</p></div>
+            <span class="badge warning">50.0%</span>
+          </div>
+          <div class="bar"><span style="width:50.0%"></span></div>
+          <small>Em desenvolvimento - 3 questões - 12 erros</small>
+        </article>
+        
+        <article class="skill-card warning">
+          <div class="skill-top">
+            <div><strong>MS.EF07MA08.s.08</strong><p>Fração e seus significados: como parte de inteiros, resultado da divisão, razão...</p></div>
+            <span class="badge warning">58.3%</span>
+          </div>
+          <div class="bar"><span style="width:58.3%"></span></div>
+          <small>Em desenvolvimento - 3 questões - 10 erros</small>
+        </article>
+        
+        <article class="skill-card warning">
+          <div class="skill-top">
+            <div><strong>MS.EF07MA34.s.34</strong><p>Experimentos aleatórios: espaço amostral e estimativa de probabilidade por meio...</p></div>
+            <span class="badge warning">66.3%</span>
+          </div>
+          <div class="bar"><span style="width:66.3%"></span></div>
+          <small>Em desenvolvimento - 3 questões - 8 erros</small>
+        </article>
+        
+        <article class="skill-card success">
+          <div class="skill-top">
+            <div><strong>Sem habilidade informada</strong><p>Sem foco informado</p></div>
+            <span class="badge success">75.0%</span>
+          </div>
+          <div class="bar"><span style="width:75.0%"></span></div>
+          <small>Consolidada - 1 questões - 2 erros</small>
+        </article>
+        
+        <article class="skill-card success">
+          <div class="skill-top">
+            <div><strong>MS.EF07MA22.s.22 / MS.EF07MA33.s.33</strong><p>Área em malha quadriculada: contagem direta</p></div>
+            <span class="badge success">79.3%</span>
+          </div>
+          <div class="bar"><span style="width:79.3%"></span></div>
+          <small>Consolidada - 3 questões - 5 erros</small>
+        </article>
+        
+        <article class="skill-card success">
+          <div class="skill-top">
+            <div><strong>MS.EF07MA12.s.12</strong><p>Resolver e elaborar problemas que envolvam as operações com números racionais.</p></div>
+            <span class="badge success">83.3%</span>
+          </div>
+          <div class="bar"><span style="width:83.3%"></span></div>
+          <small>Consolidada - 3 questões - 4 erros</small>
+        </article>
+        
+        <article class="skill-card success">
+          <div class="skill-top">
+            <div><strong>MS.EF07MA35.s.35</strong><p>Estatística: média e amplitude de um conjunto de dados</p></div>
+            <span class="badge success">83.3%</span>
+          </div>
+          <div class="bar"><span style="width:83.3%"></span></div>
+          <small>Consolidada - 3 questões - 4 erros</small>
+        </article>
+        </article><aside class="grid"><article class="panel"><h2>Desempenho por nível</h2><div class="level-grid">
+        <article class="mini-card warning">
+          <span>Fácil</span>
+          <strong>64.3%</strong>
+          <small>Em desenvolvimento</small>
+        </article>
+        
+        <article class="mini-card warning">
+          <span>Médio</span>
+          <strong>66.1%</strong>
+          <small>Em desenvolvimento</small>
+        </article>
+        
+        <article class="mini-card warning">
+          <span>Difícil</span>
+          <strong>69.6%</strong>
+          <small>Em desenvolvimento</small>
+        </article>
+        
+        <article class="mini-card success">
+          <span>Não informado</span>
+          <strong>75.0%</strong>
+          <small>Consolidada</small>
+        </article>
+        </div></article><article class="panel"><h2>Questões mais críticas</h2>
+        <article class="critical-card danger">
+          <div class="skill-top"><strong>Q01</strong><span class="badge danger">38%</span></div>
+          <p>MS.EF07MA08.s.08 - Fácil</p>
+          <small>Fração e seus significados: parte/todo</small>
+        </article>
+        
+        <article class="critical-card danger">
+          <div class="skill-top"><strong>Q05</strong><span class="badge danger">38%</span></div>
+          <p>MS.EF07MA10.s.10 - Médio</p>
+          <small>Comparação e equivalência de frações</small>
+        </article>
+        
+        <article class="critical-card danger">
+          <div class="skill-top"><strong>Q09</strong><span class="badge danger">38%</span></div>
+          <p>MS.EF07MA11.s.11 - Difícil</p>
+          <small>Adição de frações com denominadores diferentes</small>
+        </article>
+        
+        <article class="critical-card warning">
+          <div class="skill-top"><strong>Q06</strong><span class="badge warning">50%</span></div>
+          <p>MS.EF07MA10.s.10 - Difícil</p>
+          <small>Comparação entre fração e representação decimal</small>
+        </article>
+        
+        <article class="critical-card warning">
+          <div class="skill-top"><strong>Q07</strong><span class="badge warning">50%</span></div>
+          <p>MS.EF07MA11.s.11 - Fácil</p>
+          <small>Adição de frações com mesmo denominador</small>
+        </article>
+        
+        <article class="critical-card warning">
+          <div class="skill-top"><strong>Q08</strong><span class="badge warning">50%</span></div>
+          <p>MS.EF07MA11.s.11 - Médio</p>
+          <small>Adição e subtração de frações com mesmo denominador</small>
+        </article>
+        </article></aside></section>
+    <section class="grid"><article class="panel"><h2>Leitura pedagógica por habilidade</h2>
+        <article class="pedagogy-card danger">
+          <div class="skill-top">
+            <div><strong>MS.EF07MA11.s.11</strong><p class="ped-title">Números racionais na representação fracionária e na decimal: usos, ordenação e...</p></div>
+            <span class="badge danger">46.0%</span>
+          </div>
+          <div class="ped-grid">
+            <div><h3>O que se espera</h3><p>Compreender e utilizar a multiplicação e a divisão de números racionais, a relação entre</p></div>
+            <div><h3>O que o resultado indica</h3><p>O desempenho indica necessidade de recomposição. A habilidade deve ser retomada com intervenção específica, exemplos modelados, prática orientada e nova verificação de aprendizagem.</p></div>
+            <div><h3>Dificuldades comuns</h3><p>Dificuldade em transferir o conceito para situações-problema e justificar o raciocínio.</p></div>
+            <div><h3>Encaminhamento</h3><p>Planejar intervenção curta com exemplos guiados, prática contextualizada e nova checagem diagnóstica.</p></div>
+          </div>
+          <div class="question-list"><span class='question-chip warning'>Q07 • Fácil • 50%</span><span class='question-chip warning'>Q08 • Médio • 50%</span><span class='question-chip danger'>Q09 • Difícil • 38%</span></div>
+          <p class="activity"><strong>Sugestão de atividade:</strong> Atividade prática contextualizada com registro individual e socialização das estratégias.</p>
+          <p class="material"><strong>Material:</strong> Nova Escola: Divisão de racionais
+Modelar e resolver problemas envolvendo adição, multiplicação e divisão de
+números racionais expressos como frações, usando estratégias eficientes.</p>
+          <small>Fonte: Matemática 6 e 7 ano.pdf • p. 12</small>
+        </article>
+        
+        <article class="pedagogy-card warning">
+          <div class="skill-top">
+            <div><strong>MS.EF07MA10.s.10</strong><p class="ped-title">Comparar e ordenar números racionais em diferentes contextos e associá-los a...</p></div>
+            <span class="badge warning">50.0%</span>
+          </div>
+          <div class="ped-grid">
+            <div><h3>O que se espera</h3><p>Comparar, ordenar e representar números racionais na reta numérica.</p></div>
+            <div><h3>O que o resultado indica</h3><p>O desempenho indica domínio parcial. A turma compreende parte dos procedimentos, mas ainda precisa de retomada guiada para consolidar a habilidade em situações com maior exigência de interpretação.</p></div>
+            <div><h3>Dificuldades comuns</h3><p>Dificuldade em transferir o conceito para situações-problema e justificar o raciocínio.</p></div>
+            <div><h3>Encaminhamento</h3><p>Planejar intervenção curta com exemplos guiados, prática contextualizada e nova checagem diagnóstica.</p></div>
+          </div>
+          <div class="question-list"><span class='question-chip warning'>Q04 • Fácil • 62%</span><span class='question-chip danger'>Q05 • Médio • 38%</span><span class='question-chip warning'>Q06 • Difícil • 50%</span></div>
+          <p class="activity"><strong>Sugestão de atividade:</strong> Atividade prática contextualizada com registro individual e socialização das estratégias.</p>
+          <p class="material"><strong>Material:</strong> Nova Escola: Representações fracionárias
+Resolver operações de multiplicação e divisão com números inteiros,
+compreendendo as propriedades operatórias envolvidas, como extensão das
+propriedades já conhecidas das operações com números naturais.
+Expressar e efetuar a divisão de números inteiros em termos de frações na resolução
+de problemas.
+Resolver problemas envolvendo os usos da fração na representação de razões e
+divisões.
+Escrever, simplificar e calcular expressões numéricas que envolvam as operações
+com números racionais, fazendo uso das propriedades.
+Interpretar e modelar situações envolvendo potências do tipo
+, com a e b
+inteiros, sendo b
+0, e calcular seu valor.</p>
+          <small>Fonte: Matemática 6 e 7 ano.pdf • p. 12</small>
+        </article>
+        
+        <article class="pedagogy-card warning">
+          <div class="skill-top">
+            <div><strong>MS.EF07MA08.s.08</strong><p class="ped-title">Fração e seus significados: como parte de inteiros, resultado da divisão, razão...</p></div>
+            <span class="badge warning">58.3%</span>
+          </div>
+          <div class="ped-grid">
+            <div><h3>O que se espera</h3><p>Identificar uma fração com os significados de parte de um inteiro, resultado da divisão de dois números inteiros e como razão entre duas grandezas.</p></div>
+            <div><h3>O que o resultado indica</h3><p>O desempenho indica domínio parcial. A turma compreende parte dos procedimentos, mas ainda precisa de retomada guiada para consolidar a habilidade em situações com maior exigência de interpretação.</p></div>
+            <div><h3>Dificuldades comuns</h3><p>Confundir numerador e denominador; interpretar fração apenas como parte/todo; dificuldade em equivalência, comparação e operações.</p></div>
+            <div><h3>Encaminhamento</h3><p>Usar dobraduras, malhas, reta numérica e problemas contextualizados para representar e comparar frações.</p></div>
+          </div>
+          <div class="question-list"><span class='question-chip danger'>Q01 • Fácil • 38%</span><span class='question-chip success'>Q02 • Médio • 75%</span><span class='question-chip warning'>Q03 • Difícil • 62%</span></div>
+          <p class="activity"><strong>Sugestão de atividade:</strong> Estações com frações: representação visual, comparação, equivalência e problemas.</p>
+          <p class="material"><strong>Material:</strong> Nova Escola: Aplicando frações</p>
+          <small>Fonte: Matemática 6 e 7 ano.pdf • p. 12</small>
+        </article>
+        
+        <article class="pedagogy-card warning">
+          <div class="skill-top">
+            <div><strong>MS.EF07MA34.s.34</strong><p class="ped-title">Experimentos aleatórios: espaço amostral e estimativa de probabilidade por meio...</p></div>
+            <span class="badge warning">66.3%</span>
+          </div>
+          <div class="ped-grid">
+            <div><h3>O que se espera</h3><p>Determinar o espaço amostral de eventos aleatórios. Calcular o número de elementos de um evento utilizando o Princípio Multiplicativo</p></div>
+            <div><h3>O que o resultado indica</h3><p>O desempenho indica domínio parcial. A turma compreende parte dos procedimentos, mas ainda precisa de retomada guiada para consolidar a habilidade em situações com maior exigência de interpretação.</p></div>
+            <div><h3>Dificuldades comuns</h3><p>Confundir resultados favoráveis com total de possibilidades; dificuldade em comparar probabilidade teórica e frequência observada.</p></div>
+            <div><h3>Encaminhamento</h3><p>Fazer experimentos com dados, moedas e sorteios; registrar frequência e comparar com a probabilidade esperada.</p></div>
+          </div>
+          <div class="question-list"><span class='question-chip warning'>Q13 • Fácil • 62%</span><span class='question-chip success'>Q14 • Médio • 75%</span><span class='question-chip warning'>Q15 • Difícil • 62%</span></div>
+          <p class="activity"><strong>Sugestão de atividade:</strong> Experimento de sorteio: prever, realizar 30 repetições, registrar frequência e discutir resultados.</p>
+          <p class="material"><strong>Material:</strong> Caderno Aprender Sempre: Aulas 5 a 8 - p. 113
+Nova Escola: Estabelecendo relações
+Nova Escola: Será que a probabilidade é correta?
+Ler e produzir gráficos de setores.
+Organizar e representar os dados por meio de tabelas ou gráficos de frequências,
+construindo classes de igual amplitude para agrupar dados discretos, incluindo
+fonte, título e legenda nos gráficos.
+Identificar situações em que as diferentes medidas de tendência central (média,
+mediana ou moda) descrevem com maior ou menor fidedignidade a distribuição
+dos valores de uma pesquisa estatística, considerando a amplitude de dispersão
+desses dados.</p>
+          <small>Fonte: Matemática 6 e 7 ano.pdf • p. 13-14</small>
+        </article>
+        
+        <article class="pedagogy-card success">
+          <div class="skill-top">
+            <div><strong>Sem habilidade informada</strong><p class="ped-title">Sem foco informado</p></div>
+            <span class="badge success">75.0%</span>
+          </div>
+          <div class="ped-grid">
+            <div><h3>O que se espera</h3><p>Expectativa não cadastrada no dicionário.</p></div>
+            <div><h3>O que o resultado indica</h3><p>O desempenho indica que a maioria da turma demonstrou domínio da habilidade. Recomenda-se manter a habilidade em atividades de aprofundamento e aplicação em novos contextos.</p></div>
+            <div><h3>Dificuldades comuns</h3><p>Dificuldades específicas não cadastradas.</p></div>
+            <div><h3>Encaminhamento</h3><p>Planejar retomada específica da habilidade com exemplos resolvidos, prática guiada e nova verificação após a intervenção.</p></div>
+          </div>
+          <div class="question-list"><span class='question-chip success'>Q22 • Não informado • 75%</span></div>
+          
+          
+          
+        </article>
+        
+        <article class="pedagogy-card success">
+          <div class="skill-top">
+            <div><strong>MS.EF07MA22.s.22 / MS.EF07MA33.s.33</strong><p class="ped-title">Área em malha quadriculada: contagem direta</p></div>
+            <span class="badge success">79.3%</span>
+          </div>
+          <div class="ped-grid">
+            <div><h3>O que se espera</h3><p>Expectativa não cadastrada no dicionário.</p></div>
+            <div><h3>O que o resultado indica</h3><p>O desempenho indica que a maioria da turma demonstrou domínio da habilidade. Recomenda-se manter a habilidade em atividades de aprofundamento e aplicação em novos contextos.</p></div>
+            <div><h3>Dificuldades comuns</h3><p>Dificuldades específicas não cadastradas.</p></div>
+            <div><h3>Encaminhamento</h3><p>Usar malha quadriculada para contagem, decomposição e comparação de áreas.</p></div>
+          </div>
+          <div class="question-list"><span class='question-chip success'>Q19 • Fácil • 88%</span><span class='question-chip success'>Q20 • Médio • 75%</span><span class='question-chip success'>Q21 • Difícil • 75%</span></div>
+          
+          
+          
+        </article>
+        
+        <article class="pedagogy-card success">
+          <div class="skill-top">
+            <div><strong>MS.EF07MA12.s.12</strong><p class="ped-title">Resolver e elaborar problemas que envolvam as operações com números racionais.</p></div>
+            <span class="badge success">83.3%</span>
+          </div>
+          <div class="ped-grid">
+            <div><h3>O que se espera</h3><p>Resolver e elaborar problemas que envolvam as operações com números racionais.</p></div>
+            <div><h3>O que o resultado indica</h3><p>O desempenho indica que a maioria da turma demonstrou domínio da habilidade. Recomenda-se manter a habilidade em atividades de aprofundamento e aplicação em novos contextos.</p></div>
+            <div><h3>Dificuldades comuns</h3><p>Dificuldade em transferir o conceito para situações-problema e justificar o raciocínio.</p></div>
+            <div><h3>Encaminhamento</h3><p>Planejar intervenção curta com exemplos guiados, prática contextualizada e nova checagem diagnóstica.</p></div>
+          </div>
+          <div class="question-list"><span class='question-chip success'>Q10 • Fácil • 88%</span><span class='question-chip warning'>Q11 • Médio • 62%</span><span class='question-chip success'>Q12 • Difícil • 100%</span></div>
+          <p class="activity"><strong>Sugestão de atividade:</strong> Atividade prática contextualizada com registro individual e socialização das estratégias.</p>
+          <p class="material"><strong>Material:</strong> Caderno MS + Aprendizagem: Aulas 9 e 10 - Volume 1
+Caderno Aprender Sempre: Aulas 1 a 8 - p. 22</p>
+          <small>Fonte: Matemática 6 e 7 ano.pdf • p. 12-13</small>
+        </article>
+        
+        <article class="pedagogy-card success">
+          <div class="skill-top">
+            <div><strong>MS.EF07MA35.s.35</strong><p class="ped-title">Estatística: média e amplitude de um conjunto de dados</p></div>
+            <span class="badge success">83.3%</span>
+          </div>
+          <div class="ped-grid">
+            <div><h3>O que se espera</h3><p>Compreender, em contextos significativos, o significado de média estatística como indicador</p></div>
+            <div><h3>O que o resultado indica</h3><p>O desempenho indica que a maioria da turma demonstrou domínio da habilidade. Recomenda-se manter a habilidade em atividades de aprofundamento e aplicação em novos contextos.</p></div>
+            <div><h3>Dificuldades comuns</h3><p>Dificuldade em transferir o conceito para situações-problema e justificar o raciocínio.</p></div>
+            <div><h3>Encaminhamento</h3><p>Planejar intervenção curta com exemplos guiados, prática contextualizada e nova checagem diagnóstica.</p></div>
+          </div>
+          <div class="question-list"><span class='question-chip warning'>Q16 • Fácil • 62%</span><span class='question-chip success'>Q17 • Médio • 88%</span><span class='question-chip success'>Q18 • Difícil • 100%</span></div>
+          <p class="activity"><strong>Sugestão de atividade:</strong> Atividade prática contextualizada com registro individual e socialização das estratégias.</p>
+          <p class="material"><strong>Material:</strong> Caderno Aprender Sempre: Aulas 5 a 8 - p. 195
+Nova Escola: Média
+Caderno MS + Aprendizagem: Aulas 25 e 26 - Volume 4</p>
+          <small>Fonte: Matemática 6 e 7 ano.pdf • p. 14</small>
+        </article>
+        </article></section>
+    <section class="grid two"><article class="panel"><h2>Desempenho por aluno</h2>
+        <article class="student-row">
+          <div><strong>Enzzo</strong><small>Consolidada - Acertos: 22 - Erros: 0</small></div>
+          <span class="badge success">100%</span>
+        </article>
+        
+        <article class="student-row">
+          <div><strong>KAUA BILAR</strong><small>Consolidada - Acertos: 18 - Erros: 4</small></div>
+          <span class="badge success">82%</span>
+        </article>
+        
+        <article class="student-row">
+          <div><strong>Guilherme</strong><small>Consolidada - Acertos: 16 - Erros: 6</small></div>
+          <span class="badge success">73%</span>
+        </article>
+        
+        <article class="student-row">
+          <div><strong>Lari</strong><small>Consolidada - Acertos: 16 - Erros: 6</small></div>
+          <span class="badge success">73%</span>
+        </article>
+        
+        <article class="student-row">
+          <div><strong>ESTER</strong><small>Em desenvolvimento - Acertos: 14 - Erros: 8</small></div>
+          <span class="badge warning">64%</span>
+        </article>
+        
+        <article class="student-row">
+          <div><strong>SOPHIA</strong><small>Em desenvolvimento - Acertos: 13 - Erros: 9</small></div>
+          <span class="badge warning">59%</span>
+        </article>
+        
+        <article class="student-row">
+          <div><strong>pedro</strong><small>Prioridade de recomposição - Acertos: 10 - Erros: 12</small></div>
+          <span class="badge danger">45%</span>
+        </article>
+        
+        <article class="student-row">
+          <div><strong>Herbert</strong><small>Prioridade de recomposição - Acertos: 9 - Erros: 13</small></div>
+          <span class="badge danger">41%</span>
+        </article>
+        </article><article class="panel"><h2>Encaminhamentos prioritários</h2>
+            <article class="recommendation">
+              <strong>MS.EF07MA11.s.11 — Números racionais na representação fracionária e na decimal: usos, ordenação e...</strong>
+              <p>Planejar intervenção curta com exemplos guiados, prática contextualizada e nova checagem diagnóstica.</p>
+            </article>
+            
+            <article class="recommendation">
+              <strong>MS.EF07MA10.s.10 — Comparar e ordenar números racionais em diferentes contextos e associá-los a...</strong>
+              <p>Planejar intervenção curta com exemplos guiados, prática contextualizada e nova checagem diagnóstica.</p>
+            </article>
+            
+            <article class="recommendation">
+              <strong>MS.EF07MA08.s.08 — Fração e seus significados: como parte de inteiros, resultado da divisão, razão...</strong>
+              <p>Usar dobraduras, malhas, reta numérica e problemas contextualizados para representar e comparar frações.</p>
+            </article>
+            
+            <article class="recommendation">
+              <strong>MS.EF07MA34.s.34 — Experimentos aleatórios: espaço amostral e estimativa de probabilidade por meio...</strong>
+              <p>Fazer experimentos com dados, moedas e sorteios; registrar frequência e comparar com a probabilidade esperada.</p>
+            </article>
+            </article></section>
+    <footer>Relatório gerado automaticamente a partir da exportação do Quizizz/Wayground, Mapa Diagnóstico e Dicionário de Habilidades.</footer>
+  </main>
+</body>
+</html>
